@@ -22,7 +22,7 @@ cd securin_weather
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Weather retrieval requires valid API configuration. For a production deployment, keep private API credentials on a server rather than exposing them in browser code.
+Before opening `http://localhost:8000`, copy `config.example.js` to `config.js` and insert your own OpenWeatherMap key for local development. `config.js` is ignored by Git. For a production deployment, keep private API credentials on a server instead of exposing them in browser code.
 
 ## Structure
 

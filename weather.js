@@ -5,7 +5,11 @@ async function displayweather() {
       return;
   }
 
-  const apiKey = "d2295e784ec8d99e1f9cd84bf542b13a";
+  const apiKey = globalThis.WEATHER_API_KEY;
+  if (typeof apiKey !== 'string' || !apiKey.trim() || apiKey === 'YOUR_OPENWEATHERMAP_API_KEY') {
+      alert("Configure a local OpenWeatherMap API key in config.js before using the app.");
+      return;
+  }
   const lcity = city.toLowerCase();
   const url = `https://api.openweathermap.org/data/2.5/weather?q=${lcity}&appid=${apiKey}&units=metric`;
 
